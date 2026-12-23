@@ -1,0 +1,60 @@
+# NAME: Claude (Custom)
+# 建议置于通用代理、Google、GlobalMedia、GEOIP 与 MATCH 规则之上
+
+# ==========================================
+# 1. Anthropic / Claude 核心及生态域名（必选）
+# ==========================================
+DOMAIN-SUFFIX,anthropic.com
+DOMAIN-SUFFIX,anthropic.team
+DOMAIN-SUFFIX,claude.ai
+DOMAIN-SUFFIX,claude.com
+DOMAIN-SUFFIX,claude.app
+DOMAIN-SUFFIX,claude.dev
+DOMAIN-SUFFIX,claude.site
+DOMAIN-SUFFIX,claude.new
+DOMAIN-SUFFIX,clau.de
+DOMAIN-SUFFIX,claudeusercontent.com
+DOMAIN-SUFFIX,claudemcpcontent.com
+DOMAIN-SUFFIX,claudemcpclient.com
+DOMAIN-SUFFIX,claudeacademy.com
+DOMAIN-SUFFIX,claudepages.dev
+DOMAIN-SUFFIX,claudestudio.com
+DOMAIN-SUFFIX,chatbotclaude.com
+DOMAIN-SUFFIX,ant.dev
+DOMAIN-SUFFIX,antspace.dev
+DOMAIN,anthropic.auth0.com
+DOMAIN,anthropic-com.ghost.io
+DOMAIN,servd-anthropic-website.b-cdn.net
+DOMAIN,anthropic.com.cdn.cloudflare.net
+
+# ==========================================
+# 2. 专属遥测、客服、反欺诈与 KYC 验证（强烈建议）
+# ==========================================
+# Datadog 专属上报端点（避免匹配整个 datadoghq.com 误伤其他开发工具）
+DOMAIN,browser-intake-us5-datadoghq.com
+DOMAIN,http-intake.logs.us5.datadoghq.com
+# 客服系统（携带 Account ID 与 IP）
+DOMAIN-SUFFIX,intercom.io
+DOMAIN-SUFFIX,intercomcdn.com
+DOMAIN-SUFFIX,intercomassets.com
+DOMAIN-SUFFIX,intercom-messenger.com
+# 反欺诈与 KYC 身份/年龄核验
+DOMAIN-SUFFIX,siftscience.com
+DOMAIN-SUFFIX,withpersona.com
+DOMAIN-SUFFIX,yoti.com
+
+# ==========================================
+# 3. 支付与全局人机验证（按需取消注释，详见下方说明）
+# ==========================================
+# 仅在以下情况取消注释：你的日常默认代理组与 🤖 Claude 使用同一节点，
+# 或你明确接受非 Claude 网站过 CF 验证时可能受影响。
+# DOMAIN,r.stripe.com
+# DOMAIN-SUFFIX,challenges.cloudflare.com
+# DOMAIN-SUFFIX,hcaptcha.com
+
+# ==========================================
+# 4. Anthropic 官方 Inbound IP 段（必须带 no-resolve）
+# ==========================================
+IP-CIDR,160.79.104.0/23,no-resolve
+IP-CIDR,153.61.224.0/22,no-resolve
+IP-CIDR6,2607:6bc0::/48,no-resolve
